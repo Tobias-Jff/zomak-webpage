@@ -1,0 +1,13 @@
+@import "./index.css";
+
+.App-header {
+    @apply fixed top-0 left-0 right-0 flex flex-row items-center justify-center min-w-screen h-16 py-4 px-8;
+}
+
+.header-brand {
+    @apply w-19;
+}
+
+.accent-button {
+    @apply h-8 w-30 rounded-[3px] bg-white text-xs font-medium text-text;
+}
