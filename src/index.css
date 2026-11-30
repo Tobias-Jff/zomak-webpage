@@ -4,6 +4,10 @@
   --color-text: #1a1a1a;
 }
 
+html {
+  @apply bg-white dark:bg-text; 
+}
+
 .font-inter {
   font-family: 'Inter', sans-serif;
 }

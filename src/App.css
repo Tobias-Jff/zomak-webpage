@@ -1,7 +1,7 @@
 @import "./index.css";
 
 .App-header {
-    @apply fixed top-0 left-0 right-0 flex flex-row items-center justify-between min-w-screen h-16 py-4 px-8
+    @apply fixed z-10 top-0 left-0 right-0 flex flex-row items-center justify-between min-w-screen h-16 py-4 px-8
     bg-linear-to-b from-text to-text/0;
 }
 
@@ -11,10 +11,10 @@
 
 .accent-button {
     @apply h-8 rounded-[3px] bg-white text-xs font-medium text-text
-    cursor-pointer;
+    cursor-pointer hover:bg-white/90 transition-colors duration-300;
 }
 
 .secondary-button {
     @apply h-8 rounded-[3px] border-2 border-white text-xs font-medium text-white
-    cursor-pointer;
+    cursor-pointer hover:bg-white/30 transition-colors duration-300;
 }
