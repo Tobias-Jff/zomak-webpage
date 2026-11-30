@@ -1,7 +1,8 @@
 @import "./index.css";
 
 .App-header {
-    @apply fixed top-0 left-0 right-0 flex flex-row items-center justify-center min-w-screen h-16 py-4 px-8;
+    @apply fixed top-0 left-0 right-0 flex flex-row items-center justify-between min-w-screen h-16 py-4 px-8
+    bg-linear-to-b from-text to-text/0;
 }
 
 .header-brand {
@@ -9,5 +10,11 @@
 }
 
 .accent-button {
-    @apply h-8 w-30 rounded-[3px] bg-white text-xs font-medium text-text;
+    @apply h-8 rounded-[3px] bg-white text-xs font-medium text-text
+    cursor-pointer;
+}
+
+.secondary-button {
+    @apply h-8 rounded-[3px] border-2 border-white text-xs font-medium text-white
+    cursor-pointer;
 }

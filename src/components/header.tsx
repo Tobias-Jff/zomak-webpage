@@ -4,11 +4,17 @@ import '../App.css'
 function Header() {
   return (
     <header className="App-header">
-        <img src={brand_dark} alt="Zomak" className="header-brand" />
+        <a href="/">
+          <img src={brand_dark} alt="Zomak" className="header-brand" />
+        </a>
 
-        <div className="flex">
-            <button className="accent-button">
+        <div className="flex gap-4">
+            <button className="accent-button w-30">
                 Begin
+            </button>
+
+            <button className="secondary-button w-30">
+                Log in
             </button>
         </div>
     </header>

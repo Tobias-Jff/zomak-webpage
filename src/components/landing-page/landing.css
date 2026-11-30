@@ -1,0 +1,6 @@
+@import '../../index.css';
+
+.Landing-Hero {
+    @apply flex flex-col items-start justify-center min-h-screen px-8 py-16;
+    background: linear-gradient(to bottom, var(--color-text), rgba(26, 26, 26, 0));
+}
