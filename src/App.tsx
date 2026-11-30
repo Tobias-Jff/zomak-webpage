@@ -9,6 +9,7 @@ function App() {
 
       <main>
         <Hero />
+        <section className="min-w-full flex">Hola</section>
       </main>
     </>
   )
