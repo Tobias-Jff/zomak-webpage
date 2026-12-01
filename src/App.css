@@ -6,15 +6,15 @@
 }
 
 .header-brand {
-    @apply w-19;
+    @apply w-19 cursor-default lg:cursor-pointer;
 }
 
 .accent-button {
     @apply h-8 rounded-[3px] bg-white text-xs font-medium text-text
-    cursor-pointer hover:bg-white/90 transition-colors duration-300;
+    cursor-default lg:cursor-pointer hover:bg-white/90 transition-colors duration-300;
 }
 
 .secondary-button {
     @apply h-8 rounded-[3px] border-2 border-white text-xs font-medium text-white
-    cursor-pointer hover:bg-white/30 transition-colors duration-300;
+    cursor-default lg:cursor-pointer hover:bg-white/30 transition-colors duration-300;
 }

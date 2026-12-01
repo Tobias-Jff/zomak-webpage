@@ -1,28 +1,99 @@
-import { useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import '../../App.css'
 import './landing.css'
 
 import HeroI1 from '../../assets/images/landing-page/hero-carousel/louis-hansel-wVoP_Q2Bg_A-unsplash.jpg'
 import HeroI2 from '../../assets/images/landing-page/hero-carousel/imin-technology-p7UtCeog33Q-unsplash.jpg'
-import HeroI3 from '../../assets/images/landing-page/hero-carousel/patrick-tomasso-S_1iP_EO_Cg-unsplash.jpg'
-import HeroI4 from '../../assets/images/landing-page/hero-carousel/caroline-hernandez-3-CbMmMiNYQ-unsplash.jpg'
+import HeroI3 from '../../assets/images/landing-page/hero-carousel/caroline-hernandez-3-CbMmMiNYQ-unsplash.jpg'
+
+type HeroSlide = {
+  image: string;
+  heading: ReactNode;
+  content?: ReactNode;
+};
+
+const Heading1 = (
+  <>
+    An <span className="tracking-normal">OPTIMIZED</span> <br></br> service for you, <br></br> and your <br></br> customers.
+  </>
+);
+
+const Heading2 = (
+  <>
+    A <span className="tracking-normal">MODERN</span> <br></br> approach to <br></br> your business.
+  </>
+);
+const Heading3 = (
+  <>
+    <span className="tracking-normal">CUSTOM</span> <br></br> solutions for <br></br> your needs.
+  </>
+);
+
+const slides: HeroSlide[] = [
+  { image: HeroI1, heading: Heading1 },
+  { image: HeroI2, heading: Heading2 },
+  { image: HeroI3, heading: Heading3 },
+];
+const slideDuration = 6000;
 
 function Hero() {
-  let [currentSlide, setCurrentSlide] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [loadedImages, setLoadedImages] = useState<Set<string>>(() => new Set());
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setCurrentSlide((slide) => (slide + 1) % slides.length);
+    }, slideDuration);
+
+    return () => window.clearTimeout(timeout);
+  }, [currentSlide]);
 
   return (
     <section className="Landing-hero">
-        <div data-carousel-item className="w-full h-full">
-          <img src={HeroI1} alt="Hero Content" className="Hero-image"></img>
-          <h1 className="text-8xl text-white font-bold font-dm-sans leading-21 tracking-tighter justify-start pl-16">
-            An <span className="tracking-normal">OPTIMIZED</span> <br></br> service for you, <br></br> and your <br></br> customers.
-          </h1>
-          <div className="flex flex-row gap-4 justify-center align-center min-w-full">
-            <button className="carousel-port current"></button>
-            <button className="carousel-port"></button>
-            <button className="carousel-port"></button>
+      {slides.map((slide, index) => {
+        const isCurrent = index === currentSlide;
+        const isLoaded = loadedImages.has(slide.image);
+
+        return (
+          <div key={slide.image}>
+            <img
+              src={slide.image}
+              alt="Hero Content"
+              className={`Hero-image transition-[opacity,filter] duration-300 ease-out ${
+                isCurrent && isLoaded ? 'opacity-100 [--hero-blur:0px]' : 'opacity-0 [--hero-blur:8px]'
+              }`}
+              onLoad={() => {
+                setLoadedImages((loaded) => new Set(loaded).add(slide.image));
+              }}
+            />
+            {isCurrent && !isLoaded && <div className="hero-skeleton" aria-hidden="true" />}
           </div>
-        </div>
+        );
+      })}
+
+      <div className="w-full px-8 py-16">
+        <h1 className="text-6xl lg:text-8xl text-white font-bold font-dm-sans leading-12 lg:leading-21 tracking-tighter justify-start pl-0 lg:pl-16">
+          {slides[currentSlide].heading}
+        </h1>
+        {slides[currentSlide].content && (
+          <div className="mt-4 text-white">{slides[currentSlide].content}</div>
+        )}
+      </div>
+
+      <div className="carousel-ports" role="group" aria-label="Carousel navigation">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.image}
+            type="button"
+            className={`carousel-port${index === currentSlide ? ' current' : ''}`}
+            aria-label={`Go to slide ${index + 1}`}
+            aria-pressed={index === currentSlide}
+            onClick={() => setCurrentSlide(index)}
+          >
+            {index === currentSlide && <span className="carousel-progress" />}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }
