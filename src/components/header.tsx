@@ -8,7 +8,7 @@ function Header() {
           <img src={brand_dark} alt="Zomak" className="header-brand" />
         </a>
 
-        <div className="hidden lg:flex gap-4">
+        <div className="hidden md:flex gap-4">
             <button className="accent-button w-30">
                 Begin
             </button>

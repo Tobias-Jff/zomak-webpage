@@ -10,11 +10,11 @@
 }
 
 .accent-button {
-    @apply h-8 rounded-[3px] bg-white text-xs font-medium text-text
+    @apply h-8 rounded-[3px] bg-white text-sm font-medium text-text
     cursor-default lg:cursor-pointer hover:bg-white/90 transition-colors duration-300;
 }
 
 .secondary-button {
-    @apply h-8 rounded-[3px] border-2 border-white text-xs font-medium text-white
+    @apply h-8 rounded-[3px] border-2 border-white text-sm font-medium text-white
     cursor-default lg:cursor-pointer hover:bg-white/30 transition-colors duration-300;
 }

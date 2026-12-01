@@ -72,7 +72,7 @@ function Hero() {
       })}
 
       <div className="w-full px-8 py-16">
-        <h1 className="text-6xl lg:text-8xl text-white font-bold font-dm-sans leading-12 lg:leading-21 tracking-tighter justify-start pl-0 lg:pl-16">
+        <h1 className="text-6xl md:text-7xl lg:text-8xl text-white font-bold font-dm-sans leading-12 md:leading-14 lg:leading-18 tracking-tighter justify-start pl-0 lg:pl-16">
           {slides[currentSlide].heading}
         </h1>
         {slides[currentSlide].content && (

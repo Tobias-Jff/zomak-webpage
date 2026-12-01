@@ -19,7 +19,7 @@
     @apply relative block h-4 w-4 overflow-hidden rounded-full border-3 border-white cursor-pointer transition-[width] duration-300;
 }
 .carousel-port.current {
-    @apply w-12 bg-white/20;
+    @apply w-12 bg-white/30;
 }
 .carousel-ports {
     @apply absolute bottom-8 left-0 right-0 flex min-w-full flex-row items-center justify-center gap-4;
