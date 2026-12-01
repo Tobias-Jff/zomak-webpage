@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import '../../App.css'
 import './landing.css'
 
@@ -7,10 +8,12 @@ import HeroI3 from '../../assets/images/landing-page/hero-carousel/patrick-tomas
 import HeroI4 from '../../assets/images/landing-page/hero-carousel/caroline-hernandez-3-CbMmMiNYQ-unsplash.jpg'
 
 function Hero() {
+  let [currentSlide, setCurrentSlide] = useState(0);
+
   return (
     <section className="Landing-hero">
         <div data-carousel-item className="w-full h-full">
-          <img src={HeroI4} alt="Hero Content" className="Hero-image"></img>
+          <img src={HeroI1} alt="Hero Content" className="Hero-image"></img>
           <h1 className="text-8xl text-white font-bold font-dm-sans leading-21 tracking-tighter justify-start pl-16">
             An <span className="tracking-normal">OPTIMIZED</span> <br></br> service for you, <br></br> and your <br></br> customers.
           </h1>
