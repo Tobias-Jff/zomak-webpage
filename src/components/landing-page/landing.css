@@ -1,11 +1,17 @@
 @import '../../index.css';
 
+
+.landing-section {
+    @apply min-w-full flex flex-col justify-center items-center;
+}
+
+
 .Landing-hero {
     @apply relative flex flex-col items-start justify-center min-h-screen;
 }
 .Hero-image {
     @apply absolute top-0 left-0 right-0 -z-10 w-full h-[98vh] object-cover object-top;
-    filter: blur(var(--hero-blur, 0px)) brightness(0.7) contrast(1.15) saturate(0.12);
+    filter: blur(var(--hero-blur, 0px)) brightness(0.7) contrast(1.15) saturate(0.82);
 }
 .hero-skeleton {
     @apply absolute top-0 left-0 right-0 -z-10 h-[98vh] overflow-hidden bg-neutral-900;
@@ -25,7 +31,7 @@
     @apply absolute bottom-8 left-0 right-0 flex min-w-full flex-row items-center justify-center gap-4;
 }
 .carousel-progress {
-    @apply absolute inset-y-0 left-0 w-0 bg-white;
+    @apply absolute rounded-full inset-y-0 left-0 w-0 bg-white;
     animation: carousel-progress-fill 6000ms linear forwards;
 }
 @keyframes carousel-progress-fill {
@@ -47,8 +53,11 @@
 
 
 
+.Landing-Collaborators {
+    @apply pt-10;
+}
 .Collaborators-carousel {
-    @apply relative flex w-full max-w-4xl flex-row items-center overflow-hidden;
+    @apply relative flex w-full max-w-6xl flex-row items-center overflow-hidden mask-x-from-70% mask-x-to-90%;
 }
 .Collaborators-group {
     @apply relative flex w-max flex-none flex-row items-center justify-center gap-24 pr-24;
