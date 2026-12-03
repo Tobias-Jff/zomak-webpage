@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { Undo2 } from 'lucide-react';
 import '../../App.css'
 import './landing.css'
 
@@ -25,7 +26,7 @@ const Heading2 = (
 );
 const Heading3 = (
   <>
-    <span className="tracking-normal">CUSTOM</span> <br></br> solutions for <br></br> your needs.
+    Just focus <br></br> on what matters.
   </>
 );
 const Content1 = (
@@ -35,9 +36,9 @@ const Content1 = (
 );
 
 const slides: HeroSlide[] = [
-  { image: HeroI1, heading: Heading1, content: Content1 },
-  { image: HeroI2, heading: Heading1, content: Content1 },
-  { image: HeroI3, heading: Heading1, content: Content1 },
+  { image: HeroI1, heading: Heading3, content: Content1 },
+  { image: HeroI2, heading: Heading3, content: Content1 },
+  { image: HeroI3, heading: Heading3, content: Content1 },
 ];
 const slideDuration = 6000;
 
@@ -83,8 +84,9 @@ function Hero() {
         {slides[currentSlide].content && (
           <div className="font-inter text-sm md:text-md lg:text-lg max-w-md lg:max-w-xl text-white">{slides[currentSlide].content}</div>
         )}
-        <button className="accent-button w-30 lg:w-34">
+        <button className="invisible-button px-4 -mt-3">
             Begin
+            <Undo2 className="text-white rotate-180 size-6 translate-0.5" />
         </button>
       </div>
 

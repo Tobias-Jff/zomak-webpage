@@ -6,15 +6,20 @@
 }
 
 .header-brand {
-    @apply w-19 cursor-default lg:cursor-pointer;
+    @apply w-21 cursor-default lg:cursor-pointer;
 }
 
 .accent-button {
     @apply h-8 lg:h-10 rounded-[3px] bg-white text-sm lg:text-base font-medium lg:font-semibold text-text
-    cursor-default lg:cursor-pointer hover:bg-white/90 transition-colors duration-300;
+    cursor-default lg:cursor-pointer hover:bg-white/90 transition-colors duration-300 flex flex-row items-center justify-center gap-1;
 }
 
 .secondary-button {
     @apply h-8 lg:h-10 rounded-[3px] border-2 border-white text-sm lg:text-base font-medium text-white
-    cursor-default lg:cursor-pointer hover:bg-white/30 transition-colors duration-300;
+    cursor-default lg:cursor-pointer hover:bg-white/30 transition-colors duration-300 flex flex-row items-center justify-center gap-1;
+}
+
+.invisible-button {
+    @apply h-8 lg:h-10 rounded-[3px] text-sm lg:text-base font-medium text-white cursor-default lg:cursor-pointer
+    hover:bg-white/30 transition-colors duration-300 flex flex-row items-center justify-center gap-1;
 }
