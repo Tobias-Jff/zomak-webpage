@@ -9,12 +9,12 @@ function Header() {
         </a>
 
         <div className="hidden md:flex gap-4">
-            <button className="accent-button w-30">
-                Begin
+            <button className="secondary-button w-30 lg:w-34">
+                Log in
             </button>
 
-            <button className="secondary-button w-30">
-                Log in
+            <button className="accent-button w-30 lg:w-34">
+                Begin
             </button>
         </div>
     </header>

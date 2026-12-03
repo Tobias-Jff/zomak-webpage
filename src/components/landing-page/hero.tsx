@@ -28,11 +28,16 @@ const Heading3 = (
     <span className="tracking-normal">CUSTOM</span> <br></br> solutions for <br></br> your needs.
   </>
 );
+const Content1 = (
+  <>
+    We provide a wide range of services to help you achieve your business goals. Our team of experts will work with you to create a customized solution that meets your needs.
+  </>
+);
 
 const slides: HeroSlide[] = [
-  { image: HeroI1, heading: Heading1 },
-  { image: HeroI2, heading: Heading2 },
-  { image: HeroI3, heading: Heading3 },
+  { image: HeroI1, heading: Heading1, content: Content1 },
+  { image: HeroI2, heading: Heading1, content: Content1 },
+  { image: HeroI3, heading: Heading1, content: Content1 },
 ];
 const slideDuration = 6000;
 
@@ -71,13 +76,16 @@ function Hero() {
         );
       })}
 
-      <div className="w-full px-8 py-16">
-        <h1 className="text-6xl md:text-7xl lg:text-8xl text-white font-bold font-dm-sans leading-12 md:leading-14 lg:leading-18 tracking-tighter justify-start pl-0 lg:pl-16">
+      <div className="flex flex-col gap-4 md:gap-6 justify-center items-start w-full px-8 py-16 pl-8 md:pl-16 lg:pl-32">
+        <h1 className="text-5xl md:text-7xl lg:text-8xl text-white font-bold font-dm-sans leading-10 md:leading-14 lg:leading-18 tracking-tighter justify-start">
           {slides[currentSlide].heading}
         </h1>
         {slides[currentSlide].content && (
-          <div className="mt-4 text-white">{slides[currentSlide].content}</div>
+          <div className="font-inter text-sm md:text-md lg:text-lg max-w-md lg:max-w-xl text-white">{slides[currentSlide].content}</div>
         )}
+        <button className="accent-button w-30 lg:w-34">
+            Begin
+        </button>
       </div>
 
       <div className="carousel-ports" role="group" aria-label="Carousel navigation">
