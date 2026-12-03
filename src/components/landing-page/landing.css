@@ -10,7 +10,7 @@
     @apply relative flex flex-col items-start justify-center min-h-screen;
 }
 .Hero-image {
-    @apply absolute top-0 left-0 right-0 -z-10 w-full h-[98vh] object-cover object-top;
+    @apply absolute top-0 left-0 right-0 -z-10 w-full h-[98vh] object-cover object-left lg:object-top;
     filter: blur(var(--hero-blur, 0px)) brightness(0.7) contrast(1.15) saturate(0.82);
 }
 .hero-skeleton {
