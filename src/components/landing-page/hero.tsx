@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Undo2 } from 'lucide-react';
 import '../../App.css'
 import './landing.css'
@@ -31,7 +31,7 @@ const Heading3 = (
 );
 const Content1 = (
   <>
-    We provide a wide range of services to help you achieve your business goals. Our team of experts will work with you to create a customized solution that meets your needs.
+    We provide a wide range of services to help you optimize your business needs.
   </>
 );
 
@@ -40,11 +40,13 @@ const slides: HeroSlide[] = [
   { image: HeroI2, heading: Heading3, content: Content1 },
   { image: HeroI3, heading: Heading3, content: Content1 },
 ];
-const slideDuration = 6000;
+const slideDuration = 8000;
+const heroPositionYRange = { start: 0, end: 100 };
 
 function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [loadedImages, setLoadedImages] = useState<Set<string>>(() => new Set());
+  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -54,8 +56,79 @@ function Hero() {
     return () => window.clearTimeout(timeout);
   }, [currentSlide]);
 
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    const heroImages = hero.querySelectorAll<HTMLImageElement>('.Hero-image');
+    let isVisible = false;
+    let animationFrame = 0;
+
+    const applyPosition = (progress: number) => {
+      const positionY =
+        heroPositionYRange.start + progress * (heroPositionYRange.end - heroPositionYRange.start);
+
+      heroImages.forEach((image) => {
+        image.style.objectPosition = `0% ${positionY}%`;
+      });
+    };
+
+    const updatePosition = () => {
+      animationFrame = 0;
+      if (!isVisible) return;
+
+      const bounds = hero.getBoundingClientRect();
+      const sectionTop = bounds.top + window.scrollY;
+      const progressStart = Math.max(0, sectionTop - window.innerHeight);
+      const progressEnd = sectionTop + bounds.height;
+      const progress = Math.min(
+        1,
+        Math.max(0, (window.scrollY - progressStart) / Math.max(1, progressEnd - progressStart)),
+      );
+
+      applyPosition(progress);
+    };
+
+    const schedulePositionUpdate = () => {
+      if (isVisible && !animationFrame) {
+        animationFrame = window.requestAnimationFrame(updatePosition);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      const wasVisible = isVisible;
+      isVisible = entry.isIntersecting;
+      if (isVisible) {
+        window.addEventListener('scroll', schedulePositionUpdate, { passive: true });
+        window.addEventListener('resize', schedulePositionUpdate);
+        schedulePositionUpdate();
+      } else if (wasVisible) {
+        if (entry.boundingClientRect.bottom <= 0) {
+          applyPosition(1);
+        } else if (entry.boundingClientRect.top >= window.innerHeight) {
+          applyPosition(0);
+        }
+        window.removeEventListener('scroll', schedulePositionUpdate);
+        window.removeEventListener('resize', schedulePositionUpdate);
+        if (animationFrame) {
+          window.cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+        }
+      }
+    });
+
+    observer.observe(hero);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', schedulePositionUpdate);
+      window.removeEventListener('resize', schedulePositionUpdate);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
   return (
-    <section className="Landing-hero">
+    <section ref={heroRef} id="landing-hero" className="Landing-hero">
       {slides.map((slide, index) => {
         const isCurrent = index === currentSlide;
         const isLoaded = loadedImages.has(slide.image);
@@ -68,6 +141,7 @@ function Hero() {
               className={`Hero-image transition-[opacity,filter] duration-300 ease-out ${
                 isCurrent && isLoaded ? 'opacity-100 [--hero-blur:0px]' : 'opacity-0 [--hero-blur:8px]'
               }`}
+              style={{ objectPosition: `0% 50%` }}
               onLoad={() => {
                 setLoadedImages((loaded) => new Set(loaded).add(slide.image));
               }}
@@ -82,12 +156,20 @@ function Hero() {
           {slides[currentSlide].heading}
         </h1>
         {slides[currentSlide].content && (
-          <div className="font-inter text-sm md:text-md lg:text-lg max-w-md lg:max-w-xl text-white">{slides[currentSlide].content}</div>
+          <div className="font-dm-sans text-sm md:text-md lg:text-lg max-w-md lg:max-w-xl text-white">{slides[currentSlide].content}</div>
         )}
-        <button className="invisible-button px-4 -mt-3">
-            Begin
-            <Undo2 className="text-white rotate-180 size-6 translate-0.5" />
-        </button>
+
+        <div className="flex flex-row justify-center items-cente gap-3 -mt-3">
+          <button className="invisible-accent-button px-4">
+            Join the project
+            <Undo2 className="rotate-180 size-6 translate-0.5" />
+          </button>
+
+          <button className="accent-button px-4">
+            Explore the Demo
+          </button>
+        </div>
+
       </div>
 
       <div className="carousel-ports" role="group" aria-label="Carousel navigation">

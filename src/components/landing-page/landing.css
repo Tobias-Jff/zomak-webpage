@@ -10,8 +10,8 @@
     @apply relative flex flex-col items-start justify-center min-h-screen;
 }
 .Hero-image {
-    @apply absolute top-0 left-0 right-0 -z-10 w-full h-[98vh] object-cover object-left lg:object-top;
-    filter: blur(var(--hero-blur, 0px)) brightness(0.4) contrast(1.15) saturate(0.82);
+    @apply absolute top-0 left-0 right-0 -z-10 w-full h-[98vh] object-cover;
+    filter: blur(var(--hero-blur, 0px)) brightness(0.35) contrast(1.15) saturate(0.85);
 }
 .hero-skeleton {
     @apply absolute top-0 left-0 right-0 -z-10 h-[98vh] overflow-hidden bg-neutral-900;
@@ -19,7 +19,7 @@
 .hero-skeleton::after {
     @apply absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-transparent via-white/20 to-transparent;
     content: '';
-    animation: hero-skeleton-shimmer 6000ms linear infinite;
+    animation: hero-skeleton-shimmer 8000ms linear infinite;
 }
 .carousel-port {
     @apply relative block h-4 w-4 overflow-hidden rounded-full border-3 border-white cursor-pointer transition-[width] duration-300;
@@ -32,7 +32,7 @@
 }
 .carousel-progress {
     @apply absolute rounded-full inset-y-0 left-0 w-0 bg-white;
-    animation: carousel-progress-fill 6000ms linear forwards;
+    animation: carousel-progress-fill 8000ms linear forwards;
 }
 @keyframes carousel-progress-fill {
     to {
